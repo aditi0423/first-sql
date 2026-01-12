@@ -1,0 +1,114 @@
+sql 
+--CREATE TABLE
+
+CREATE TABLE Student(
+
+Student_id INTEGER,
+
+Name VARCHAR(255),
+
+College VARCHAR(255),
+
+City VARCHAR(255)
+
+);
+ 
+--INSERT ELEMENT INTO TABLE
+
+INSERT INTO student(student_id , name, college, city) 
+
+VALUES (1, 'Aman', 'OIST', 'Bhopal');
+
+INSERT INTO student(student_id , name, college, city) 
+
+VALUES (2, 'Amit', 'LNCT', 'Bhopal');
+
+INSERT INTO student(student_id , name, college, city) 
+
+VALUES (3, 'Aditi', 'CU', 'Chandigada');
+
+INSERT INTO student(student_id , name, college, city)
+
+VALUES (4, 'Ayushi', 'OCT', 'Bhopal');
+ 
+--FETCHING ALL THE DATA FROM TABLE
+
+SELECT * FROM student;
+ 
+--SHOW TABLE PRESENT IN DATABASE
+
+SELECT table_name
+
+FROM information_schema.tables
+
+WHERE table_schema = 'public';
+ 
+--DELETE THE ROW
+
+DELETE FROM student
+
+WHERE student_id = 4;
+ 
+--DROP DATABASE
+
+--DROP DATABASE database_name;
+
+--DROP DATABASE IF EXISTS database_name;--if DB exist
+ 
+--DROP TABLE
+
+--DROP TABLE table_name;
+
+--DROP TABLE IF EXISTS table_name;--if table exist
+ 
+--Update table
+ 
+UPDATE student
+
+SET city = 'indore'
+
+WHERE city = 'Bhopal';
+ 
+--Inserting 2 or more rows simantanously
+
+INSERT INTO student(student_id , name, college, city)
+
+VALUES (5, 'Ashwariya', 'LNCT', 'Bhopal'),(6, 'yashika', 'OCT', 'Bhopal');
+ 
+INSERT INTO student(student_id , name, college, city)
+
+VALUES (7, 'Kratika', 'OIST', 'Bhopal'),(8,'Nishi','OCT','Bhopal');
+ 
+--ALTER - adding new column
+
+ALTER TABLE student
+
+ADD COLUMN Marks Integer;
+ 
+UPDATE student SET Marks=70 WHERE student_id=1;
+
+UPDATE student SET Marks=50 WHERE student_id=2;
+
+UPDATE student SET Marks=90 WHERE student_id=3;
+
+UPDATE student SET Marks=75 WHERE student_id=4;
+
+UPDATE student SET Marks=99 WHERE student_id=5;
+
+UPDATE student SET Marks=70 WHERE student_id=6;
+
+UPDATE student SET Marks=79 WHERE student_id=7;
+
+UPDATE student SET Marks=70 WHERE student_id=8;
+ 
+--AGREGRATE FUNCTION
+
+SELECT MAX(Marks) FROM student;
+
+SELECT MIN(Marks) FROM student;
+
+SELECT AVG(Marks) FROM student;
+
+SELECT SUM(Marks) FROM student;
+
+ 
